@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo do Quadrado</title>
+<style>
+    /* === ESTILO GERAL === */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #000; /* Fundo preto */
+        color: #fff;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 20px;
+        text-shadow: 0 0 10px #0ff;
+    }
+
+    #game-area {
+        position: relative;
+        width: 80vw;
+        height: 60vh;
+        background-color: #111;
+        border: 2px solid #0ff;
+        border-radius: 10px;
+        margin-top: 20px;
+        overflow: hidden;
+    }
+
+    #square {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: #0ff;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    #square:hover {
+        background-color: #f0f;
+    }
+
+    #score {
+        margin-top: 20px;
+        font-size: 1.5em;
+    }
+
+    #start-btn {
+        margin-top: 10px;
+        padding: 10px 20px;
+        background-color: #0ff;
+        color: #000;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #start-btn:hover {
+        background-color: #f0f;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎯 Jogo do Quadrado</h1>
+<div id="game-area">
+    <div id="square"></div>
+</div>
+<div id="score">Pontos: 0</div>
+<button id="start-btn">Iniciar Jogo</button>
+
+<script>
+    const square = document.getElementById("square");
+    const gameArea = document.getElementById("game-area");
+    const scoreText = document.getElementById("score");
+    const startBtn = document.getElementById("start-btn");
+
+    let score = 0;
+    let playing = false;
+    let moveInterval;
+
+    function moveSquare() {
+        const areaWidth = gameArea.clientWidth;
+        const areaHeight = gameArea.clientHeight;
+        const x = Math.random() * (areaWidth - 50);
+        const y = Math.random() * (areaHeight - 50);
+        square.style.left = x + "px";
+        square.style.top = y + "px";
+    }
+
+    square.addEventListener("click", () => {
+        if (!playing) return;
+        score++;
+        scoreText.textContent = "Pontos: " + score;
+        moveSquare();
+    });
+
+    startBtn.addEventListener("click", () => {
+        if (playing) return;
+        playing = true;
+        score = 0;
+        scoreText.textContent = "Pontos: 0";
+        moveSquare();
+
+        moveInterval = setInterval(moveSquare, 1000); // quadrado se move a cada 1s
+
+        setTimeout(() => {
+            playing = false;
+            clearInterval(moveInterval);
+            alert("⏰ Tempo acabou! Pontuação final: " + score);
+        }, 150000000); // jogo dura 1 //  minutso
+    });
+</script>
+
+</body>
+</html>
